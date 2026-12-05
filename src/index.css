@@ -1,0 +1,388 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #050508;
+  --color-obsidian-elevated: #090B10;
+  --color-carbon: #10121A;
+  --color-crimson: #FF1E42;
+  --color-electric: #00A3FF;
+  --color-royal: #2563EB;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #050508;
+    color: #F8FAFC;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #050508;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+/* Futuristic micro-grid ambient backdrop */
+.obsidian-micro-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 55%, transparent 100%);
+}
+
+/* Carbon glassmorphism card with crimson/blue hover border sweep */
+.carbon-card {
+  position: relative;
+  background: rgba(16, 18, 26, 0.86);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease,
+    box-shadow 220ms ease;
+}
+
+.carbon-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 163, 255, 0.32);
+  box-shadow:
+    0 14px 36px -14px rgba(0, 0, 0, 0.78),
+    0 0 26px -8px rgba(0, 163, 255, 0.22);
+}
+
+.carbon-card-crimson:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 30, 66, 0.38);
+  box-shadow:
+    0 14px 36px -14px rgba(0, 0, 0, 0.78),
+    0 0 26px -8px rgba(255, 30, 66, 0.25);
+}
+
+.carbon-card-dual {
+  background:
+    linear-gradient(135deg, rgba(255, 30, 66, 0.14) 0%, rgba(16, 18, 26, 0.92) 48%, rgba(0, 163, 255, 0.16) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 12px 32px -12px rgba(255, 30, 66, 0.22),
+    0 12px 32px -12px rgba(0, 163, 255, 0.22);
+}
+
+.carbon-card-dual:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 163, 255, 0.45);
+  box-shadow:
+    0 16px 40px -12px rgba(255, 30, 66, 0.3),
+    0 16px 40px -12px rgba(0, 163, 255, 0.32);
+}
+
+/* Primary crimson-to-electric-blue CTA button */
+.cta-crimson-blue {
+  background: linear-gradient(135deg, #FF1E42 0%, #D91B5C 48%, #2563EB 100%);
+  box-shadow:
+    0 0 24px -4px rgba(255, 30, 66, 0.45),
+    0 0 24px -6px rgba(0, 163, 255, 0.35);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms ease,
+    filter 180ms ease;
+}
+
+.cta-crimson-blue:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 30px -2px rgba(255, 30, 66, 0.55),
+    0 0 30px -4px rgba(0, 163, 255, 0.5);
+}
+
+.cta-crimson-blue:active {
+  transform: translateY(0);
+}
+
+/* Skeleton dark shimmer */
+@keyframes obsidian-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  background-size: 200% 100%;
+  animation: obsidian-shimmer 1.6s ease-in-out infinite;
+}
+
+/* Sleek dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07080D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 163, 255, 0.42);
+}
+
+/* Recharts dark focus reset */
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}
+
+/* === EXECUTIVE FULL-SITE ANIMATION SYSTEM === */
+
+/* Blinking neon glow for KPI header icons (Total Leads & all KPI symbols) */
+@keyframes kpi-icon-blink-blue {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 18px -2px rgba(0, 163, 255, 0.72), inset 0 0 10px rgba(0, 163, 255, 0.25);
+    border-color: rgba(0, 163, 255, 0.65);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.93);
+    box-shadow: 0 0 6px -2px rgba(0, 163, 255, 0.15), inset 0 0 2px rgba(0, 163, 255, 0.05);
+    border-color: rgba(0, 163, 255, 0.2);
+  }
+}
+
+@keyframes kpi-icon-blink-crimson {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 18px -2px rgba(255, 30, 66, 0.75), inset 0 0 10px rgba(255, 30, 66, 0.25);
+    border-color: rgba(255, 30, 66, 0.68);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.93);
+    box-shadow: 0 0 6px -2px rgba(255, 30, 66, 0.18), inset 0 0 2px rgba(255, 30, 66, 0.05);
+    border-color: rgba(255, 30, 66, 0.22);
+  }
+}
+
+@keyframes kpi-icon-blink-amber {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 18px -2px rgba(251, 146, 60, 0.72), inset 0 0 10px rgba(255, 30, 66, 0.22);
+    border-color: rgba(251, 146, 60, 0.65);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.93);
+    box-shadow: 0 0 6px -2px rgba(251, 146, 60, 0.16), inset 0 0 2px rgba(255, 30, 66, 0.05);
+    border-color: rgba(251, 146, 60, 0.22);
+  }
+}
+
+@keyframes kpi-icon-blink-dual {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 18px -2px rgba(0, 163, 255, 0.7), 0 0 16px -4px rgba(255, 30, 66, 0.65);
+    border-color: rgba(125, 211, 252, 0.6);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.94);
+    box-shadow: 0 0 6px -2px rgba(0, 163, 255, 0.18), 0 0 6px -2px rgba(255, 30, 66, 0.18);
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+}
+
+.kpi-icon-blink-blue {
+  animation: kpi-icon-blink-blue 1.7s ease-in-out infinite;
+}
+
+.kpi-icon-blink-crimson {
+  animation: kpi-icon-blink-crimson 1.85s ease-in-out infinite;
+}
+
+.kpi-icon-blink-amber {
+  animation: kpi-icon-blink-amber 1.8s ease-in-out infinite;
+}
+
+.kpi-icon-blink-dual {
+  animation: kpi-icon-blink-dual 1.75s ease-in-out infinite;
+}
+
+/* Blinking glyph pulse inside icon */
+@keyframes glyph-blink {
+  0%, 100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px currentColor);
+  }
+  50% {
+    opacity: 0.32;
+    filter: drop-shadow(0 0 0px transparent);
+  }
+}
+
+.kpi-glyph-blink {
+  animation: glyph-blink 1.5s ease-in-out infinite;
+}
+
+/* Ambient floating background orbs */
+@keyframes orb-drift-crimson {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.24;
+  }
+  50% {
+    transform: translate3d(48px, 32px, 0) scale(1.12);
+    opacity: 0.34;
+  }
+}
+
+@keyframes orb-drift-blue {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.24;
+  }
+  50% {
+    transform: translate3d(-44px, -36px, 0) scale(1.14);
+    opacity: 0.35;
+  }
+}
+
+.orb-drift-crimson {
+  animation: orb-drift-crimson 12s ease-in-out infinite;
+}
+
+.orb-drift-blue {
+  animation: orb-drift-blue 14s ease-in-out infinite;
+}
+
+/* Subtle luxury top light-beam sweep across cards */
+@keyframes top-beam-glide {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(220%);
+    opacity: 0;
+  }
+}
+
+.card-beam-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 1px;
+  width: 45%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(0, 163, 255, 0.85), rgba(255, 30, 66, 0.75), transparent);
+  animation: top-beam-glide 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Animated energy sheen inside KPI progress bars */
+@keyframes bar-sheen {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.bar-energy-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 42%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: bar-sheen 2.4s ease-in-out infinite;
+}
+
+/* EstateLedger emblem breathing aura */
+@keyframes emblem-aura {
+  0%, 100% {
+    box-shadow: 0 0 20px -4px rgba(0, 163, 255, 0.45), 0 0 14px -6px rgba(255, 30, 66, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 28px -2px rgba(255, 30, 66, 0.52), 0 0 24px -4px rgba(0, 163, 255, 0.5);
+  }
+}
+
+.emblem-aura {
+  animation: emblem-aura 3.6s ease-in-out infinite;
+}
+
+/* Subtle vertical radar sweep behind obsidian micro-grid */
+@keyframes grid-scan-beam {
+  0% {
+    transform: translateY(-20vh);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.35;
+  }
+  85% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateY(115vh);
+    opacity: 0;
+  }
+}
+
+.grid-scan-beam {
+  animation: grid-scan-beam 11s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer,
+  .animate-pulse,
+  .animate-spin,
+  .kpi-icon-blink-blue,
+  .kpi-icon-blink-crimson,
+  .kpi-icon-blink-amber,
+  .kpi-icon-blink-dual,
+  .kpi-glyph-blink,
+  .orb-drift-crimson,
+  .orb-drift-blue,
+  .card-beam-line,
+  .bar-energy-sheen::after,
+  .emblem-aura,
+  .grid-scan-beam {
+    animation: none !important;
+  }
+  .carbon-card,
+  .cta-crimson-blue {
+    transition: none !important;
+  }
+}

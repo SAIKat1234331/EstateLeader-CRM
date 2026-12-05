@@ -1,0 +1,6 @@
+{
+  "name": "EstateLedger Command",
+  "description": "Luxury Real Estate Executive CRM & Analytics Command Center connected live to Google Sheets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
